@@ -231,6 +231,27 @@ def semi_infinite_step(x, t, alpha: float, T0: float, Ts: float):
     return Ts + (T0 - Ts) * np.vectorize(math.erf)(x / (2 * math.sqrt(alpha * t)))
 
 
+def burgers_travelling_front(x, t, c: float = 0.0, a: float = 1.0, nu: float = 0.1):
+    """Travelling-front solution of the viscous Burgers equation u_t + u u_x = nu u_xx on the whole line:
+
+        u(x, t) = c - a tanh(a (x - c t) / (2 nu)),  a > 0, nu > 0,
+
+    a front of height 2 a moving at speed c from c + a far to the left to c - a far to the right, with no
+    source term. Source: Whitham, Linear and Nonlinear Waves, ch. 4 (the Cole-Hopf reduction's simplest
+    wave); used for H25-adjacent advection-diffusion checks."""
+    if not (math.isfinite(nu) and nu > 0):
+        raise ValueError(f"viscosity nu must be positive and finite, not {nu}")
+    if not (math.isfinite(a) and a > 0):
+        raise ValueError(f"half-height a must be positive and finite, not {a}")
+    if not math.isfinite(c):
+        raise ValueError(f"wave speed c must be finite, not {c}")
+    x = np.asarray(x, dtype=float)
+    t = np.asarray(t, dtype=float)
+    if not (np.all(np.isfinite(x)) and np.all(np.isfinite(t))):
+        raise ValueError("x and t must be finite values")
+    return c - a * np.tanh(a * (x - c * t) / (2.0 * nu))
+
+
 # --- wave equation -----------------------------------------------------------------------------------
 
 
@@ -626,6 +647,7 @@ REFERENCES = {
     "periodic_heat_mode_law": "exact periodic stochastic heat-mode mean and variance",
     "advection_diffusion_gaussian": "moving, spreading Gaussian",
     "semi_infinite_step": "semi-infinite solid with a temperature step (erfc)",
+    "burgers_travelling_front": "viscous Burgers travelling front c - a tanh(a (x - c t) / 2 nu)",
     "wave_standing_mode": "1D wave equation standing mode sin(n pi x / L) cos(n pi c t / L) on [0, L]",
     "wave_dalembert": "1D wave equation d'Alembert solution on the whole line for initial displacement f and velocity g",
     "double_pendulum_acc": "double pendulum angular accelerations (th1, w1, th2, w2 order)",

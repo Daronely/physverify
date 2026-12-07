@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **`references.burgers_travelling_front(x, t, c=0.0, a=1.0, nu=0.1)`** (contributed by Daronely; closes #185). The exact travelling front of the viscous Burgers equation u_t + u u_x = nu u_xx with no source term, u = c - a tanh(a (x - c t) / (2 nu)), a front of height 2 a moving at speed c (Whitham, Linear and Nonlinear Waves, ch. 4). Tests check the second-order finite-difference residual through `check_order`, the far-field limits c +/- a, and clear `ValueError`s for nu <= 0, a <= 0 and non-finite inputs.
 - **`order.brownian_paths(ns, t_end, paths, ref_factor=16, dim=None, rng=None)`** (#182, contributed by Mazen-alshryfy; closes #147). For a strong-order study, draws fresh Brownian increments for each step count on a fine grid and sums them onto the coarse grid, so the scheme and its reference share a path within one step count while the step counts stay independent, as `check_order_mc` assumes.
 - **Docs: gradient recipe** (#175, contributed by Mazen-alshryfy; closes #158). `docs/recipes.md` shows how to check a gradient or adjoint against finite differences with `check_derivative`, with a runnable example.
 - **Docs: library settings that change the measured order** (#176, contributed by Mazen-alshryfy; closes #149). `docs/pitfalls.md` lists FiPy, scikit-fem and QuTiP settings that make a correct solver show a different order.

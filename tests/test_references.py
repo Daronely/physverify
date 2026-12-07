@@ -866,3 +866,60 @@ def test_kepler_orbit_converges_for_high_eccentricity_and_small_mean_anomaly(e):
     for m in (7.07e-5, -7.07e-5, 3e-4):  # scalar calls take the same path
         p, v = R.kepler_orbit(m, a=1.0, e=e, gm=1.0)
         assert np.all(np.isfinite(p)) and np.all(np.isfinite(v))
+
+
+def test_burgers_travelling_front_residual_shrinks_at_second_order():
+    """The front solves u_t + u u_x - nu u_xx = 0 with no source: a second-order finite-difference
+    residual must shrink at order 2 (the issue's check_order requirement, as the wave tests do it)."""
+    from physverify.order import check_order
+
+    c, a, nu = 0.6, 1.4, 0.08
+    x0, t0 = 0.37, 0.9
+
+    def residual(h):
+        u = R.burgers_travelling_front
+        ut = (u(x0, t0 + h, c=c, a=a, nu=nu) - u(x0, t0 - h, c=c, a=a, nu=nu)) / (2.0 * h)
+        ux = (u(x0 + h, t0, c=c, a=a, nu=nu) - u(x0 - h, t0, c=c, a=a, nu=nu)) / (2.0 * h)
+        uxx = (u(x0 + h, t0, c=c, a=a, nu=nu) - 2.0 * u(x0, t0, c=c, a=a, nu=nu)
+               + u(x0 - h, t0, c=c, a=a, nu=nu)) / (h * h)
+        return abs(ut + u(x0, t0, c=c, a=a, nu=nu) * ux - nu * uxx)
+
+    hs = [2.0e-2, 1.0e-2, 5.0e-3, 2.5e-3]
+    errors = [residual(h) for h in hs]
+    assert all(e1 > e2 for e1, e2 in zip(errors, errors[1:]))  # shrinking, not flat
+    result = check_order(hs, errors, 2.0, floor=1e-13)
+    assert result.status == "PASS", str(result)
+
+
+def test_burgers_travelling_front_far_field_limits_and_values():
+    c, a, nu = -0.3, 2.0, 0.05
+    t = 1.7
+    far = 20.0 * 2.0 * nu / a  # many front thicknesses away
+    assert R.burgers_travelling_front(c * t - far, t, c=c, a=a, nu=nu) == pytest.approx(c + a, abs=1e-12)
+    assert R.burgers_travelling_front(c * t + far, t, c=c, a=a, nu=nu) == pytest.approx(c - a, abs=1e-12)
+    # The front centre sits at x = c t, halfway between the two states.
+    assert R.burgers_travelling_front(c * t, t, c=c, a=a, nu=nu) == pytest.approx(c, rel=1e-15)
+    # Arrays, scalars and antisymmetry around the moving centre.
+    xs = np.array([c * t - 0.4, c * t, c * t + 0.4])
+    u = R.burgers_travelling_front(xs, t, c=c, a=a, nu=nu)
+    assert u.shape == xs.shape
+    np.testing.assert_allclose(u[0] - c, c - u[2], rtol=1e-12)
+
+
+def test_burgers_travelling_front_validates_inputs():
+    with pytest.raises(ValueError):
+        R.burgers_travelling_front(0.0, 0.0, nu=0.0)          # nu <= 0
+    with pytest.raises(ValueError):
+        R.burgers_travelling_front(0.0, 0.0, nu=-0.1)
+    with pytest.raises(ValueError):
+        R.burgers_travelling_front(0.0, 0.0, a=0.0)           # a <= 0
+    with pytest.raises(ValueError):
+        R.burgers_travelling_front(0.0, 0.0, a=-1.0)
+    with pytest.raises(ValueError):
+        R.burgers_travelling_front(0.0, 0.0, c=float("inf"))  # non-finite
+    with pytest.raises(ValueError):
+        R.burgers_travelling_front(float("nan"), 0.0)
+    with pytest.raises(ValueError):
+        R.burgers_travelling_front(np.array([0.0, float("inf")]), 0.0)
+    with pytest.raises(ValueError):
+        R.burgers_travelling_front(0.0, float("nan"))
