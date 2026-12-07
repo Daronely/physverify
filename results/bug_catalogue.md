@@ -343,7 +343,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: invariant, reference
 - Outcome of its 5 checks: 4 FAIL, 1 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/sod.py:189](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/sod.py#L189): `gamma_flux = 5.0 / 3.0 if "gamma_wrong" in bugs else GAMMA`
+    - [benchmark/pvbench/problems/sod.py:198](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/sod.py#L198): `gamma_flux = 5.0 / 3.0 if "gamma_wrong" in bugs else GAMMA`
 
 ## sod / nonconservative_momentum
 
@@ -353,7 +353,17 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: invariant
 - Outcome of its 5 checks: 1 FAIL, 4 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/sod.py:217](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/sod.py#L217): `if "nonconservative_momentum" in bugs:`
+    - [benchmark/pvbench/problems/sod.py:227](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/sod.py#L227): `if "nonconservative_momentum" in bugs:`
+
+## sod / momentum_flux_missing_p
+
+- Change: the momentum flux is rho*u*u, missing its +p term
+- Expected symptom: predicted before running: Sod's problem fails (no pressure gradient carries momentum, so the wave structure is wrong); the acoustic wave and the pulse checks fail (sound is the perturbation pressure gradient); conservation fails (the end faces must carry the boundary pressure). The smooth density wave cannot see it: with uniform pressure the dropped term is the same constant at every face, so it cancels in the flux differences
+- Predicted to be flagged by: invariant, reference
+- Flagged by: invariant, reference
+- Outcome of its 5 checks: 4 FAIL, 1 PASS
+- Where it is switched on:
+    - [benchmark/pvbench/problems/sod.py:221](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/sod.py#L221): `p_mom = 0.0 if "momentum_flux_missing_p" in bugs else p`
 
 ## sod / wave_speed_without_sound
 
@@ -363,7 +373,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: reference
 - Outcome of its 5 checks: 1 EXACT, 2 FAIL, 2 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/sod.py:213](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/sod.py#L213): `wave = np.abs(u) if "wave_speed_without_sound" in bugs else np.abs(u) + c`
+    - [benchmark/pvbench/problems/sod.py:223](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/sod.py#L223): `wave = np.abs(u) if "wave_speed_without_sound" in bugs else np.abs(u) + c`
 
 ## sod / last_step_not_clipped
 
@@ -381,4 +391,4 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: reference
 - Outcome of its 5 checks: 1 EXACT, 1 FAIL, 3 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/sod.py:200](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/sod.py#L200): `if "reflective_boundary" in bugs:`
+    - [benchmark/pvbench/problems/sod.py:209](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/sod.py#L209): `if "reflective_boundary" in bugs:`
