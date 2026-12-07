@@ -29,7 +29,7 @@
 - reference [vacuum/rk4] FAIL: error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - mms [vacuum/rk4 (whole trajectory)] FAIL: error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - invariant [vacuum/rk4] FAIL: error does not decrease with resolution (about 2.72 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
-- patch [vacuum/rk4] FAIL: expected an exact solution to round-off, but the error reaches 19.6 and shrinks at about order -0.00
+- patch [vacuum/rk4] FAIL: expected an exact solution to round-off, but the error reaches 19.6 and shrinks at about order 0.00
 - mms [vacuum/euler] FAIL: error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - reference [vacuum/euler] FAIL: error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - invariant [vacuum/euler] FAIL: error does not decrease with resolution (about 2.72 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
@@ -152,6 +152,32 @@
 - mms [quadratic/euler] PASS: observed order 1.00 (expected 1)
 - reference [quadratic/euler] PASS: observed order 1.00 (expected 1)
 - patch [quadratic/euler] FAIL: expected an exact solution to round-off, but the error reaches 0.0662 and shrinks at about order 0.01
+- limit [vacuum/rk4 range] PASS: observed order 2.00 (expected 2)
+
+### projectile / quad_drag_componentwise
+- mms [vacuum/rk4] PASS: observed order 4.00 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
+- reference [vacuum/rk4] EXACT: error below 1e-12 at every resolution; order not measurable (if the reference values were computed by the code under test, this shows nothing)
+- mms [vacuum/rk4 (whole trajectory)] PASS: observed order 4.00 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
+- invariant [vacuum/rk4] EXACT: error below 1e-12 at every resolution; order not measurable (if the reference values were computed by the code under test, this shows nothing)
+- patch [vacuum/rk4] EXACT: reproduced to round-off (largest error 1.4e-14), as designed
+- mms [vacuum/euler] PASS: observed order 1.00 (expected 1)
+- reference [vacuum/euler] PASS: observed order 1.00 (expected 1)
+- invariant [vacuum/euler] PASS: observed order 1.00 (expected 1)
+- patch [vacuum/euler] EXACT: reproduced to round-off (largest error 5.7e-14), as designed
+- mms [linear/rk4] PASS: observed order 4.00 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
+- reference [linear/rk4] PASS: observed order 4.00 (expected 4); with two step sizes the line passes through both points, so nothing checks that the error follows a power law: add a third resolution
+- mms [linear/rk4 (whole trajectory)] PASS: observed order 4.00 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
+- patch [linear/rk4] EXACT: reproduced to round-off (largest error 1.4e-14), as designed
+- mms [linear/euler] PASS: observed order 1.00 (expected 1)
+- reference [linear/euler] PASS: observed order 1.00 (expected 1)
+- patch [linear/euler] EXACT: reproduced to round-off (largest error 5.7e-14), as designed
+- mms [quadratic/rk4] FAIL: error does not decrease with resolution (about 0.0471 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- reference [quadratic/rk4] FAIL: error does not decrease with resolution (about 0.539 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- mms [quadratic/rk4 (whole trajectory)] FAIL: error does not decrease with resolution (about 0.0474 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- patch [quadratic/rk4] FAIL: expected an exact solution to round-off, but the error reaches 0.0172 and shrinks at about order -0.00
+- mms [quadratic/euler] FAIL: error does not decrease with resolution (about 0.0474 at the finest level). If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- reference [quadratic/euler] FAIL: error does not decrease with resolution (about 0.537 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- patch [quadratic/euler] FAIL: expected an exact solution to round-off, but the error reaches 0.0175 and shrinks at about order 0.01
 - limit [vacuum/rk4 range] PASS: observed order 2.00 (expected 2)
 
 ### projectile / landing_no_interp
@@ -285,7 +311,7 @@
 - reference [rk4] PASS: observed order 3.95 (expected 4)
 - mms [rk4 (whole trajectory)] PASS: observed order 4.05 (expected 4)
 - invariant [rk4] PASS: observed order 5.10 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
-- patch [rk4] EXACT: reproduced to round-off (largest error 7.2e-15), as designed
+- patch [rk4] EXACT: reproduced to round-off (largest error 7.5e-15), as designed
 - limit [small-oscillation frequencies] PASS: frequencies match the closed form (relative error 5.8e-13)
 
 ### pendulum / coupling_sign
@@ -310,7 +336,7 @@
 - mms [rk4 (whole trajectory)] FAIL: error does not decrease with resolution (about 1.73 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - invariant [rk4] FAIL: error does not decrease with resolution (about 0.0203 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - patch [rk4] FAIL: expected an exact solution to round-off, but the error reaches 3.34 and shrinks at about order -0.00
-- limit [small-oscillation frequencies] FAIL: frequencies [np.float64(2.1219488542025706), np.float64(5.525671664678316)] differ from [2.621396023017722, 6.0009996814048545] (relative error 0.19)
+- limit [small-oscillation frequencies] FAIL: frequencies [np.float64(2.12194885420257), np.float64(5.525671664678317)] differ from [2.621396023017722, 6.0009996814048545] (relative error 0.19)
 
 ### pendulum / rk4_stage4_time
 - mms [rk4] FAIL: observed order 0.98 is below the expected 4; order near 1 for a high-order method comes from a code bug or from the test setup: check that the grid matches the code's convention (endpoint included or not, x_j = j*L/n, L = n*dx) and that no boundary or initial value is only first order
@@ -334,7 +360,7 @@
 - mms [rk4 (whole trajectory)] FAIL: error does not decrease with resolution (about 0.0129 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - invariant [rk4] FAIL: error does not decrease with resolution (about 0.000762 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - patch [rk4] FAIL: expected an exact solution to round-off, but the error reaches 0.165 and shrinks at about order -0.00
-- limit [small-oscillation frequencies] PASS: frequencies match the closed form (relative error 5.3e-13)
+- limit [small-oscillation frequencies] PASS: frequencies match the closed form (relative error 5.2e-13)
 
 ### pendulum / centripetal_sign_second
 - mms [rk4] FAIL: error does not decrease with resolution (about 0.905 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
@@ -349,7 +375,7 @@
 - reference [rk4] FAIL: observed order 1.39 is below the expected 4
 - mms [rk4 (whole trajectory)] FAIL: observed order 1.01 is below the expected 4; order near 1 for a high-order method comes from a code bug or from the test setup: check that the grid matches the code's convention (endpoint included or not, x_j = j*L/n, L = n*dx) and that no boundary or initial value is only first order
 - invariant [rk4] FAIL: observed order 1.17 is below the expected 4; order near 1 for a high-order method comes from a code bug or from the test setup: check that the grid matches the code's convention (endpoint included or not, x_j = j*L/n, L = n*dx) and that no boundary or initial value is only first order
-- patch [rk4] EXACT: reproduced to round-off (largest error 7e-15), as designed
+- patch [rk4] EXACT: reproduced to round-off (largest error 6.3e-15), as designed
 - limit [small-oscillation frequencies] PASS: frequencies match the closed form (relative error 5.8e-13)
 
 ### pendulum / rk4_weights

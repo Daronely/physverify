@@ -6,6 +6,7 @@
 | projectile | quad_drag_factor_half | FLAGGED | FLAGGED | no | no | FLAGGED | mms, patch, reference |
 | projectile | quad_drag_speed_from_vx | FLAGGED | FLAGGED | no | no | FLAGGED | mms, patch, reference |
 | projectile | quad_drag_abs_vx | FLAGGED | no | no | no | FLAGGED | mms, patch |
+| projectile | quad_drag_componentwise | FLAGGED | FLAGGED | no | no | FLAGGED | mms, patch, reference |
 | projectile | landing_no_interp | no | no | no | FLAGGED | no | limit |
 | projectile | angle_not_converted | no | no | no | FLAGGED | no | limit |
 | projectile | euler_extra_step | no | no | no | no | FLAGGED | patch |
@@ -44,8 +45,8 @@
 | sod | last_step_not_clipped | n/a | no | FLAGGED | n/a | n/a | invariant |
 | sod | reflective_boundary | n/a | FLAGGED | no | n/a | n/a | reference |
 
-Bugs seeded: 38. Flagged by at least one check: 38. Missed by all: 0.
-Of the 38 flagged: 38 by at least one FAIL, 0 only by INCONCLUSIVE or ERROR.
+Bugs seeded: 39. Flagged by at least one check: 39. Missed by all: 0.
+Of the 39 flagged: 39 by at least one FAIL, 0 only by INCONCLUSIVE or ERROR.
 Bug-free baselines with a false alarm: 0 of 5.
-Bugs flagged per family: mms 28, reference 29, invariant 23, limit 14, patch 28.
+Bugs flagged per family: mms 29, reference 30, invariant 23, limit 14, patch 29.
 Bugs flagged by that family alone: mms 0, reference 2, invariant 2, limit 2, patch 3.

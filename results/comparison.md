@@ -1,9 +1,9 @@
 | Strategy | Bugs caught | Missed | False alarms on baselines | Runtime (s) |
 |---|---|---|---|---|
-| plain tests | 28 of 38 | 10 | 0 of 5 | 23.2 |
-| reference only | 29 of 38 | 9 | 0 of 5 | 40.0 |
-| convergence only | 28 of 38 | 10 | 0 of 5 | 53.7 |
-| full suite | 38 of 38 | 0 | 0 of 5 | 103.7 |
+| plain tests | 29 of 39 | 10 | 0 of 5 | 3.8 |
+| reference only | 30 of 39 | 9 | 0 of 5 | 6.6 |
+| convergence only | 29 of 39 | 10 | 0 of 5 | 7.4 |
+| full suite | 39 of 39 | 0 | 0 of 5 | 15.5 |
 
 | Problem | Bug | plain tests | reference only | convergence only | full suite |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@
 | projectile | quad_drag_factor_half | caught | caught | caught | caught |
 | projectile | quad_drag_speed_from_vx | caught | caught | caught | caught |
 | projectile | quad_drag_abs_vx | **missed** | **missed** | caught | caught |
+| projectile | quad_drag_componentwise | caught | caught | caught | caught |
 | projectile | landing_no_interp | **missed** | **missed** | **missed** | caught |
 | projectile | angle_not_converted | caught | **missed** | **missed** | caught |
 | projectile | euler_extra_step | caught | **missed** | **missed** | caught |
