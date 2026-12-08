@@ -64,6 +64,13 @@ BUGS = {
         families("patch"),
         "an O(dt) error like FTCS's own, so the order studies pass; the exact patch solution is lost",
     ),
+    "insulated_boundary": BugInfo(
+        "the walls are updated with zero gradient (u[0] = u[1]) instead of being held at the Dirichlet value 0",
+        families("mms", "reference", "patch"),
+        "the profile stops decaying at the walls and the total heat is conserved instead of lost, so the "
+        "error plateaus at O(1) and no study converges; the patch solution, which is zero at both walls, "
+        "is lost, and the time-only and space-only refinements fail as well",
+    ),
 }
 
 
@@ -145,7 +152,10 @@ def solve(n_nodes, bugs, u0, source=None, n_steps=None):
             if source is not None:
                 t_source = (i + 1) * dt if "source_time_shift" in bugs else i * dt
                 new[1:-1] += dt * source(x[1:-1], t_source)
-            new[0] = new[-1] = 0.0
+            if "insulated_boundary" in bugs:
+                new[0], new[-1] = new[1], new[-2]
+            else:
+                new[0] = new[-1] = 0.0
             u = new
     return x, u
 

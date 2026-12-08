@@ -1,9 +1,9 @@
 | Strategy | Bugs caught | Missed | False alarms on baselines | Runtime (s) |
 |---|---|---|---|---|
-| plain tests | 28 of 38 | 10 | 0 of 5 | 23.2 |
-| reference only | 29 of 38 | 9 | 0 of 5 | 40.0 |
-| convergence only | 28 of 38 | 10 | 0 of 5 | 53.7 |
-| full suite | 38 of 38 | 0 | 0 of 5 | 103.7 |
+| plain tests | 29 of 39 | 10 | 0 of 5 | 4.7 |
+| reference only | 30 of 39 | 9 | 0 of 5 | 8.0 |
+| convergence only | 29 of 39 | 10 | 0 of 5 | 10.8 |
+| full suite | 39 of 39 | 0 | 0 of 5 | 20.6 |
 
 | Problem | Bug | plain tests | reference only | convergence only | full suite |
 |---|---|---|---|---|---|
@@ -40,6 +40,7 @@
 | heat1d | extra_time_step | **missed** | **missed** | **missed** | caught |
 | heat1d | unstable_dt | caught | caught | caught | caught |
 | heat1d | source_time_shift | **missed** | **missed** | **missed** | caught |
+| heat1d | insulated_boundary | caught | caught | caught | caught |
 | sod | gamma_wrong | caught | caught | **missed** | caught |
 | sod | nonconservative_momentum | **missed** | **missed** | **missed** | caught |
 | sod | wave_speed_without_sound | **missed** | caught | **missed** | caught |

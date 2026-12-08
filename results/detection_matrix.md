@@ -37,6 +37,7 @@
 | heat1d | extra_time_step | no | no | n/a | n/a | FLAGGED | patch |
 | heat1d | unstable_dt | FLAGGED | FLAGGED | n/a | n/a | FLAGGED | mms, patch, reference |
 | heat1d | source_time_shift | no | no | n/a | n/a | FLAGGED | patch |
+| heat1d | insulated_boundary | FLAGGED | FLAGGED | n/a | n/a | FLAGGED | mms, patch, reference |
 | sod | (none) | n/a | ok | ok | n/a | n/a | baseline (all should pass) |
 | sod | gamma_wrong | n/a | FLAGGED | FLAGGED | n/a | n/a | reference |
 | sod | nonconservative_momentum | n/a | no | FLAGGED | n/a | n/a | invariant |
@@ -44,8 +45,8 @@
 | sod | last_step_not_clipped | n/a | no | FLAGGED | n/a | n/a | invariant |
 | sod | reflective_boundary | n/a | FLAGGED | no | n/a | n/a | reference |
 
-Bugs seeded: 38. Flagged by at least one check: 38. Missed by all: 0.
-Of the 38 flagged: 38 by at least one FAIL, 0 only by INCONCLUSIVE or ERROR.
+Bugs seeded: 39. Flagged by at least one check: 39. Missed by all: 0.
+Of the 39 flagged: 39 by at least one FAIL, 0 only by INCONCLUSIVE or ERROR.
 Bug-free baselines with a false alarm: 0 of 5.
-Bugs flagged per family: mms 28, reference 29, invariant 23, limit 14, patch 28.
+Bugs flagged per family: mms 29, reference 30, invariant 23, limit 14, patch 29.
 Bugs flagged by that family alone: mms 0, reference 2, invariant 2, limit 2, patch 3.
