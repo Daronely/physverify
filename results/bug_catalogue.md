@@ -313,7 +313,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: mms, patch, reference
 - Outcome of its 5 checks: 5 FAIL
 - Where it is switched on:
-    - [benchmark/pvbench/problems/heat1d.py:143](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L143): `dx = 1.0 / n_nodes if "dx_off_by_one" in bugs else dx_nominal`
+    - [benchmark/pvbench/problems/heat1d.py:144](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L144): `dx = 1.0 / n_nodes if "dx_off_by_one" in bugs else dx_nominal`
 
 ## heat1d / alpha_ignored
 
@@ -323,7 +323,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: mms, patch, reference
 - Outcome of its 5 checks: 5 FAIL
 - Where it is switched on:
-    - [benchmark/pvbench/problems/heat1d.py:144](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L144): `alpha_used = 1.0 if "alpha_ignored" in bugs else ALPHA`
+    - [benchmark/pvbench/problems/heat1d.py:145](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L145): `alpha_used = 1.0 if "alpha_ignored" in bugs else ALPHA`
 
 ## heat1d / extra_time_step
 
@@ -333,7 +333,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: patch
 - Outcome of its 5 checks: 1 FAIL, 4 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/heat1d.py:141](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L141): `if "extra_time_step" in bugs:`
+    - [benchmark/pvbench/problems/heat1d.py:142](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L142): `if "extra_time_step" in bugs:`
 
 ## heat1d / unstable_dt
 
@@ -343,7 +343,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: mms, patch, reference
 - Outcome of its 5 checks: 4 FAIL, 1 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/heat1d.py:138](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L138): `r_used = 0.6 if "unstable_dt" in bugs else R`
+    - [benchmark/pvbench/problems/heat1d.py:139](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L139): `r_used = 0.6 if "unstable_dt" in bugs else R`
 
 ## heat1d / source_time_shift
 
@@ -353,17 +353,17 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: patch
 - Outcome of its 5 checks: 1 FAIL, 4 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/heat1d.py:153](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L153): `t_source = (i + 1) * dt if "source_time_shift" in bugs else i * dt`
+    - [benchmark/pvbench/problems/heat1d.py:154](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L154): `t_source = (i + 1) * dt if "source_time_shift" in bugs else i * dt`
 
 ## heat1d / insulated_boundary
 
 - Change: the walls are updated with zero gradient (u[0] = u[1]) instead of being held at the Dirichlet value 0
-- Expected symptom: the profile stops decaying at the walls and the total heat is conserved instead of lost, so the error plateaus at O(1) and no study converges; the patch solution, which is zero at both walls, is lost, and the time-only and space-only refinements fail as well
+- Expected symptom: the profile stops decaying at the walls and the total heat stays near its start value instead of draining out (on the 9-node sine mode it rises from 0.628 to 0.690 by t = 0.1, where the correct solver falls to 0.314), so the error plateaus at O(1) and no study converges; the patch solution, which is zero at both walls, is lost, and the time-only and space-only refinements fail as well
 - Predicted to be flagged by: mms, patch, reference
 - Flagged by: mms, patch, reference
 - Outcome of its 5 checks: 5 FAIL
 - Where it is switched on:
-    - [benchmark/pvbench/problems/heat1d.py:155](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L155): `if "insulated_boundary" in bugs:`
+    - [benchmark/pvbench/problems/heat1d.py:156](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/heat1d.py#L156): `if "insulated_boundary" in bugs:`
 
 ## sod / gamma_wrong
 
