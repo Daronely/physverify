@@ -508,6 +508,13 @@
 - reference [FTCS eigenmode decay] PASS: observed order 1.99 (expected 2)
 - patch [FTCS cubic in x, linear in t] FAIL: expected an exact solution to round-off, but the error reaches 0.00111 and shrinks at about order 1.00
 
+### heat1d / insulated_boundary
+- mms [FTCS coupled dt ~ dx^2] FAIL: error does not decrease with resolution (about 2.24 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- mms [FTCS time-only refinement] FAIL: error does not decrease with resolution (about 0.562 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- mms [FTCS space-only refinement] FAIL: error does not decrease with resolution (about 2.55 at the finest level). If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- reference [FTCS eigenmode decay] FAIL: error does not decrease with resolution (about 0.616 at the finest level). If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- patch [FTCS cubic in x, linear in t] FAIL: expected an exact solution to round-off, but the error reaches 0.646 and shrinks at about order -0.00
+
 ### sod / (baseline)
 - reference [Sod shock tube, density L1] PASS: observed order 0.63 (expected 0.5)
 - reference [smooth density wave, periodic] PASS: observed order 0.98 (expected 1)
