@@ -37,6 +37,13 @@ BUGS = {
         families("mms", "reference", "invariant", "limit", "patch"),
         "force no longer central: energy and angular momentum both drift",
     ),
+    "swapped_force_components": BugInfo(
+        "the force components are swapped: acceleration points along (y, x) instead of (x, y)",
+        families("mms", "reference", "invariant", "limit", "patch"),
+        "the force is not radial, so the orbit bends the wrong way: energy and angular momentum "
+        "both drift, the orbit does not close, and even the linear patch (which the free run "
+        "starts) sees the wrong dynamics",
+    ),
     "gm_one_percent": BugInfo(
         "GM is 1% too large in the force (for example a unit-conversion constant)",
         families("mms", "reference", "invariant", "limit", "patch"),
@@ -71,7 +78,10 @@ def rhs_seeded(bugs, gm=GM):
         magnitude = gm_used / r if "inverse_r_force" in bugs else gm_used / (r * r)
         ux, uy = x / r, y / r
         ay = magnitude * uy if "y_force_sign" in bugs else -magnitude * uy
-        return np.array([vx, vy, -magnitude * ux, ay])
+        ax = -magnitude * uy if "swapped_force_components" in bugs else -magnitude * ux
+        if "swapped_force_components" in bugs:
+            ay = -magnitude * ux
+        return np.array([vx, vy, ax, ay])
 
     return f
 
