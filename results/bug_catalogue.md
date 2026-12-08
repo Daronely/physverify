@@ -12,7 +12,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: invariant, limit, mms, patch, reference
 - Outcome of its 24 checks: 1 ERROR, 23 FAIL
 - Where it is switched on:
-    - [benchmark/pvbench/problems/projectile.py:95](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L95): `gravity = g if "gravity_sign" in bugs else -g`
+    - [benchmark/pvbench/problems/projectile.py:100](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L100): `gravity = g if "gravity_sign" in bugs else -g`
 
 ## projectile / linear_drag_missing_mass
 
@@ -22,7 +22,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: mms, patch, reference
 - Outcome of its 24 checks: 6 EXACT, 7 FAIL, 11 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/projectile.py:93](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L93): `k_lin = b if "linear_drag_missing_mass" in bugs else b / m`
+    - [benchmark/pvbench/problems/projectile.py:98](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L98): `k_lin = b if "linear_drag_missing_mass" in bugs else b / m`
 
 ## projectile / quad_drag_factor_half
 
@@ -32,7 +32,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: mms, patch, reference
 - Outcome of its 24 checks: 6 EXACT, 7 FAIL, 11 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/projectile.py:94](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L94): `k_quad = (rho * Cd * area / m) if "quad_drag_factor_half" in bugs else 0.5 * rho * Cd * area / m`
+    - [benchmark/pvbench/problems/projectile.py:99](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L99): `k_quad = (rho * Cd * area / m) if "quad_drag_factor_half" in bugs else 0.5 * rho * Cd * area / m`
 
 ## projectile / quad_drag_speed_from_vx
 
@@ -42,7 +42,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: mms, patch, reference
 - Outcome of its 24 checks: 6 EXACT, 7 FAIL, 11 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/projectile.py:104](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L104): `speed = abs(vx) if "quad_drag_speed_from_vx" in bugs else math.hypot(vx, vy)`
+    - [benchmark/pvbench/problems/projectile.py:109](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L109): `speed = abs(vx) if "quad_drag_speed_from_vx" in bugs else math.hypot(vx, vy)`
 
 ## projectile / quad_drag_abs_vx
 
@@ -52,7 +52,17 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: mms, patch
 - Outcome of its 24 checks: 6 EXACT, 4 FAIL, 14 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/projectile.py:105](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L105): `vx_used = abs(vx) if "quad_drag_abs_vx" in bugs else vx`
+    - [benchmark/pvbench/problems/projectile.py:110](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L110): `vx_used = abs(vx) if "quad_drag_abs_vx" in bugs else vx`
+
+## projectile / quad_drag_componentwise
+
+- Change: quadratic drag is applied to each velocity component separately (c vx |vx| and c vy |vy|) instead of along the velocity vector
+- Expected symptom: error plateaus in quadratic-drag mode wherever both vx and vy are nonzero; vacuum and linear modes are untouched
+- Predicted to be flagged by: mms, patch, reference
+- Flagged by: mms, patch, reference
+- Outcome of its 24 checks: 6 EXACT, 7 FAIL, 11 PASS
+- Where it is switched on:
+    - [benchmark/pvbench/problems/projectile.py:111](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L111): `if "quad_drag_componentwise" in bugs:`
 
 ## projectile / landing_no_interp
 
@@ -62,7 +72,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: limit
 - Outcome of its 24 checks: 8 EXACT, 1 FAIL, 15 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/projectile.py:162](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L162): `if "landing_no_interp" in bugs:`
+    - [benchmark/pvbench/problems/projectile.py:171](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L171): `if "landing_no_interp" in bugs:`
 
 ## projectile / angle_not_converted
 
@@ -72,7 +82,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: limit
 - Outcome of its 24 checks: 8 EXACT, 1 FAIL, 15 PASS
 - Where it is switched on:
-    - [benchmark/pvbench/problems/projectile.py:154](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L154): `rad = angle_deg if "angle_not_converted" in bugs else math.radians(angle_deg)`
+    - [benchmark/pvbench/problems/projectile.py:163](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L163): `rad = angle_deg if "angle_not_converted" in bugs else math.radians(angle_deg)`
 
 ## projectile / euler_extra_step
 
@@ -92,7 +102,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 - Flagged by: invariant, limit, mms, reference
 - Outcome of its 14 checks: 3 EXACT, 11 FAIL
 - Where it is switched on:
-    - [benchmark/pvbench/problems/projectile.py:201](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L201): `if method == "euler" and "euler_instead_of_rk4" in bugs:`
+    - [benchmark/pvbench/problems/projectile.py:210](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/projectile.py#L210): `if method == "euler" and "euler_instead_of_rk4" in bugs:`
     - [benchmark/pvbench/problems/_common.py:46](https://github.com/rcgiri-physics/physverify/blob/main/benchmark/pvbench/problems/_common.py#L46): `if "euler_instead_of_rk4" in bugs:`
 
 ## projectile / rk4_weights

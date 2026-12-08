@@ -154,6 +154,32 @@
 - patch [quadratic/euler] FAIL: expected an exact solution to round-off, but the error reaches 0.0662 and shrinks at about order 0.01
 - limit [vacuum/rk4 range] PASS: observed order 2.00 (expected 2)
 
+### projectile / quad_drag_componentwise
+- mms [vacuum/rk4] PASS: observed order 4.00 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
+- reference [vacuum/rk4] EXACT: error below 1e-12 at every resolution; order not measurable (if the reference values were computed by the code under test, this shows nothing)
+- mms [vacuum/rk4 (whole trajectory)] PASS: observed order 4.00 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
+- invariant [vacuum/rk4] EXACT: error below 1e-12 at every resolution; order not measurable (if the reference values were computed by the code under test, this shows nothing)
+- patch [vacuum/rk4] EXACT: reproduced to round-off (largest error 1.4e-14), as designed
+- mms [vacuum/euler] PASS: observed order 1.00 (expected 1)
+- reference [vacuum/euler] PASS: observed order 1.00 (expected 1)
+- invariant [vacuum/euler] PASS: observed order 1.00 (expected 1)
+- patch [vacuum/euler] EXACT: reproduced to round-off (largest error 5.7e-14), as designed
+- mms [linear/rk4] PASS: observed order 4.00 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
+- reference [linear/rk4] PASS: observed order 4.00 (expected 4); with two step sizes the line passes through both points, so nothing checks that the error follows a power law: add a third resolution
+- mms [linear/rk4 (whole trajectory)] PASS: observed order 4.00 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
+- patch [linear/rk4] EXACT: reproduced to round-off (largest error 1.4e-14), as designed
+- mms [linear/euler] PASS: observed order 1.00 (expected 1)
+- reference [linear/euler] PASS: observed order 1.00 (expected 1)
+- patch [linear/euler] EXACT: reproduced to round-off (largest error 5.7e-14), as designed
+- mms [quadratic/rk4] FAIL: error does not decrease with resolution (about 0.0471 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- reference [quadratic/rk4] FAIL: error does not decrease with resolution (about 0.539 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- mms [quadratic/rk4 (whole trajectory)] FAIL: error does not decrease with resolution (about 0.0474 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- patch [quadratic/rk4] FAIL: expected an exact solution to round-off, but the error reaches 0.0172 and shrinks at about order -0.00
+- mms [quadratic/euler] FAIL: error does not decrease with resolution (about 0.0474 at the finest level). If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- reference [quadratic/euler] FAIL: error does not decrease with resolution (about 0.537 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- patch [quadratic/euler] FAIL: expected an exact solution to round-off, but the error reaches 0.0175 and shrinks at about order 0.01
+- limit [vacuum/rk4 range] PASS: observed order 2.00 (expected 2)
+
 ### projectile / landing_no_interp
 - mms [vacuum/rk4] PASS: observed order 4.00 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
 - reference [vacuum/rk4] EXACT: error below 1e-12 at every resolution; order not measurable (if the reference values were computed by the code under test, this shows nothing)
