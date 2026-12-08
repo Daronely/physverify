@@ -67,9 +67,10 @@ BUGS = {
     "insulated_boundary": BugInfo(
         "the walls are updated with zero gradient (u[0] = u[1]) instead of being held at the Dirichlet value 0",
         families("mms", "reference", "patch"),
-        "the profile stops decaying at the walls and the total heat is conserved instead of lost, so the "
-        "error plateaus at O(1) and no study converges; the patch solution, which is zero at both walls, "
-        "is lost, and the time-only and space-only refinements fail as well",
+        "the profile stops decaying at the walls and the total heat stays near its start value instead of "
+        "draining out (on the 9-node sine mode it rises from 0.628 to 0.690 by t = 0.1, where the correct "
+        "solver falls to 0.314), so the error plateaus at O(1) and no study converges; the patch solution, "
+        "which is zero at both walls, is lost, and the time-only and space-only refinements fail as well",
     ),
 }
 
