@@ -1,9 +1,9 @@
 | Strategy | Bugs caught | Missed | False alarms on baselines | Runtime (s) |
 |---|---|---|---|---|
-| plain tests | 28 of 38 | 10 | 0 of 5 | 23.2 |
-| reference only | 29 of 38 | 9 | 0 of 5 | 40.0 |
-| convergence only | 28 of 38 | 10 | 0 of 5 | 53.7 |
-| full suite | 38 of 38 | 0 | 0 of 5 | 103.7 |
+| plain tests | 29 of 39 | 10 | 0 of 5 | 4.8 |
+| reference only | 30 of 39 | 9 | 0 of 5 | 9.7 |
+| convergence only | 29 of 39 | 10 | 0 of 5 | 11.6 |
+| full suite | 39 of 39 | 0 | 0 of 5 | 23.5 |
 
 | Problem | Bug | plain tests | reference only | convergence only | full suite |
 |---|---|---|---|---|---|
@@ -20,6 +20,7 @@
 | projectile | rk4_full_step_stage2 | caught | caught | caught | caught |
 | pendulum | coupling_sign | caught | caught | caught | caught |
 | pendulum | mass_matrix_missing_cos | caught | caught | caught | caught |
+| pendulum | mass_matrix_coupling_length | caught | caught | caught | caught |
 | pendulum | gravity_mass_missing | caught | caught | caught | caught |
 | pendulum | rk4_stage4_time | **missed** | **missed** | caught | caught |
 | pendulum | swapped_lengths | caught | caught | caught | caught |

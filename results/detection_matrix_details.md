@@ -285,7 +285,7 @@
 - reference [rk4] PASS: observed order 3.95 (expected 4)
 - mms [rk4 (whole trajectory)] PASS: observed order 4.05 (expected 4)
 - invariant [rk4] PASS: observed order 5.10 (expected 4); 1 finest resolution(s) within a factor 100 of the noise floor (1e-12) were left out of the fit as round-off
-- patch [rk4] EXACT: reproduced to round-off (largest error 7.2e-15), as designed
+- patch [rk4] EXACT: reproduced to round-off (largest error 7.5e-15), as designed
 - limit [small-oscillation frequencies] PASS: frequencies match the closed form (relative error 5.8e-13)
 
 ### pendulum / coupling_sign
@@ -304,13 +304,21 @@
 - patch [rk4] FAIL: expected an exact solution to round-off, but the error reaches 0.883 and shrinks at about order 0.00
 - limit [small-oscillation frequencies] PASS: frequencies match the closed form (relative error 3.3e-13)
 
+### pendulum / mass_matrix_coupling_length
+- mms [rk4] FAIL: error does not decrease with resolution (about 0.582 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- reference [rk4] FAIL: error does not decrease with resolution (about 1.02 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- mms [rk4 (whole trajectory)] FAIL: error does not decrease with resolution (about 0.582 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- invariant [rk4] FAIL: error does not decrease with resolution (about 0.000492 at the finest level). If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
+- patch [rk4] FAIL: expected an exact solution to round-off, but the error reaches 0.591 and shrinks at about order 0.00
+- limit [small-oscillation frequencies] FAIL: frequencies [np.float64(2.529392434351935), np.float64(7.672027111518533)] differ from [2.621396023017722, 6.0009996814048545] (relative error 0.28)
+
 ### pendulum / gravity_mass_missing
 - mms [rk4] FAIL: error does not decrease with resolution (about 1.73 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - reference [rk4] FAIL: error does not decrease with resolution (about 0.422 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - mms [rk4 (whole trajectory)] FAIL: error does not decrease with resolution (about 1.73 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - invariant [rk4] FAIL: error does not decrease with resolution (about 0.0203 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - patch [rk4] FAIL: expected an exact solution to round-off, but the error reaches 3.34 and shrinks at about order -0.00
-- limit [small-oscillation frequencies] FAIL: frequencies [np.float64(2.1219488542025706), np.float64(5.525671664678316)] differ from [2.621396023017722, 6.0009996814048545] (relative error 0.19)
+- limit [small-oscillation frequencies] FAIL: frequencies [np.float64(2.12194885420257), np.float64(5.525671664678317)] differ from [2.621396023017722, 6.0009996814048545] (relative error 0.19)
 
 ### pendulum / rk4_stage4_time
 - mms [rk4] FAIL: observed order 0.98 is below the expected 4; order near 1 for a high-order method comes from a code bug or from the test setup: check that the grid matches the code's convention (endpoint included or not, x_j = j*L/n, L = n*dx) and that no boundary or initial value is only first order
@@ -334,7 +342,7 @@
 - mms [rk4 (whole trajectory)] FAIL: error does not decrease with resolution (about 0.0129 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - invariant [rk4] FAIL: error does not decrease with resolution (about 0.000762 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
 - patch [rk4] FAIL: expected an exact solution to round-off, but the error reaches 0.165 and shrinks at about order -0.00
-- limit [small-oscillation frequencies] PASS: frequencies match the closed form (relative error 5.3e-13)
+- limit [small-oscillation frequencies] PASS: frequencies match the closed form (relative error 5.2e-13)
 
 ### pendulum / centripetal_sign_second
 - mms [rk4] FAIL: error does not decrease with resolution (about 0.905 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)
@@ -349,7 +357,7 @@
 - reference [rk4] FAIL: observed order 1.39 is below the expected 4
 - mms [rk4 (whole trajectory)] FAIL: observed order 1.01 is below the expected 4; order near 1 for a high-order method comes from a code bug or from the test setup: check that the grid matches the code's convention (endpoint included or not, x_j = j*L/n, L = n*dx) and that no boundary or initial value is only first order
 - invariant [rk4] FAIL: observed order 1.17 is below the expected 4; order near 1 for a high-order method comes from a code bug or from the test setup: check that the grid matches the code's convention (endpoint included or not, x_j = j*L/n, L = n*dx) and that no boundary or initial value is only first order
-- patch [rk4] EXACT: reproduced to round-off (largest error 7e-15), as designed
+- patch [rk4] EXACT: reproduced to round-off (largest error 6.3e-15), as designed
 - limit [small-oscillation frequencies] PASS: frequencies match the closed form (relative error 5.8e-13)
 
 ### pendulum / rk4_weights
