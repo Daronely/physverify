@@ -258,7 +258,7 @@ Predictions and symptoms were written from reasoning before the checks were run.
 ## kepler / swapped_force_components
 
 - Change: the force components are swapped: acceleration points along (y, x) instead of (x, y)
-- Expected symptom: the force is not radial, so the orbit bends the wrong way: energy and angular momentum both drift, the orbit does not close, and even the linear patch (which the free run starts) sees the wrong dynamics
+- Expected symptom: the force is the true force mirrored across y = x, so it points along the radius only on the diagonals; energy and angular momentum drift, and every check that evaluates the force sees it
 - Predicted to be flagged by: invariant, limit, mms, patch, reference
 - Flagged by: invariant, limit, mms, patch, reference
 - Outcome of its 7 checks: 7 FAIL

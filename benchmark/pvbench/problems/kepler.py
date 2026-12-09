@@ -40,9 +40,9 @@ BUGS = {
     "swapped_force_components": BugInfo(
         "the force components are swapped: acceleration points along (y, x) instead of (x, y)",
         families("mms", "reference", "invariant", "limit", "patch"),
-        "the force is not radial, so the orbit bends the wrong way: energy and angular momentum "
-        "both drift, the orbit does not close, and even the linear patch (which the free run "
-        "starts) sees the wrong dynamics",
+        "the force is the true force mirrored across y = x, so it points along the radius only on "
+        "the diagonals; energy and angular momentum drift, and every check that evaluates the "
+        "force sees it",
     ),
     "gm_one_percent": BugInfo(
         "GM is 1% too large in the force (for example a unit-conversion constant)",

@@ -2,8 +2,8 @@
 |---|---|---|---|---|
 | plain tests | 33 of 43 | 10 | 0 of 5 | 3.8 |
 | reference only | 34 of 43 | 9 | 0 of 5 | 7.0 |
-| convergence only | 32 of 43 | 11 | 0 of 5 | 8.1 |
-| full suite | 43 of 43 | 0 | 0 of 5 | 16.7 |
+| convergence only | 32 of 43 | 11 | 0 of 5 | 7.9 |
+| full suite | 43 of 43 | 0 | 0 of 5 | 16.5 |
 
 | Problem | Bug | plain tests | reference only | convergence only | full suite |
 |---|---|---|---|---|---|
